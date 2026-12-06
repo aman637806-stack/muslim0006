@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSLIM COMMUNITY | Official Telegram Channel</title>
+    
+    <!-- Google Fonts: Inter & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            950: '#022c22',
+                            900: '#064e3b',
+                            800: '#065f46',
+                            700: '#047857',
+                            600: '#059669',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Islamic Geometric Background Pattern */
+        .islamic-pattern {
+            background-color: #022c22;
+            background-image: radial-gradient(rgba(234, 179, 8, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(16, 185, 129, 0.1) 1px, #022c22 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(6, 78, 59, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 204, 21, 0.22);
+        }
+
+        /* Telegram Button Style */
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+            box-shadow: 0 10px 25px -5px rgba(0, 136, 204, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-telegram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(0, 136, 204, 0.65), 0 0 0 1px rgba(250, 204, 21, 0.4) inset;
+        }
+        .btn-telegram:active {
+            transform: translateY(0);
+        }
+
+        /* Secondary Gold/Emerald Subscribe Button Style */
+        .btn-subscribe-gold {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+            box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-subscribe-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(234, 179, 8, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+        }
+        .btn-subscribe-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Honeypot Field Hidden Securely */
+        .hp-trap-field {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            opacity: 0;
+            height: 0;
+            width: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="islamic-pattern text-white antialiased min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-emerald-950 overflow-x-hidden">
+
+    <!-- HONEYPOT ANTI-BOT TRAP -->
+    <div class="hp-trap-field" aria-hidden="true">
+        <label for="bot_trap_website">Leave this field empty</label>
+        <input type="text" id="bot_trap_website" name="website_url" tabindex="-1" autocomplete="off">
+    </div>
+
+    <!-- Top Security & Authentic Status Bar -->
+    <header class="w-full border-b border-amber-400/15 bg-emerald-950/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                    </svg>
+                </div>
+                <span class="font-bold tracking-wide text-sm sm:text-base text-amber-300">MUSLIM COMMUNITY</span>
+            </div>
+
+            <!-- Anti-Bot Shield Status Badge -->
+            <div id="security-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900/90 border border-emerald-500/30 text-xs font-medium text-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Bot-Protected Link</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN HERO SECTION (BOTH BUTTONS TOGETHER AT TOP) -->
+    <main class="flex-grow">
+        <section class="relative pt-8 pb-12 sm:pt-12 sm:pb-16 px-4">
+            <!-- Decorative Ambient Glow -->
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-96 sm:h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-3xl mx-auto text-center relative z-10">
+                <!-- Bismillah Arabic Calligraphy -->
+                <p class="font-arabic text-2xl sm:text-3xl text-amber-300/90 mb-1.5 tracking-wide" dir="rtl">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+                </p>
+                <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-emerald-300/80 font-semibold mb-6">
+                    Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh
+                </p>
+
+                <!-- Community Logo / Photo Frame -->
+                <div class="relative inline-block mb-5 animate-float">
+                    <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amber-500 via-yellow-300 to-emerald-400 shadow-2xl shadow-amber-500/20 mx-auto">
+                        <img 
+                            src="https://i.ibb.co/nMRKp4NB/IMG-20261125-013048-553.jpg" 
+                            alt="MUSLIM COMMUNITY Logo" 
+                            class="w-full h-full object-cover rounded-full bg-emerald-900 border-2 border-emerald-950"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/064e3b/facc15?text=MUSLIM+COMMUNITY';"
+                        >
+                    </div>
+                    <div class="absolute bottom-1 right-1 sm:bottom-2 sm:right-2 bg-sky-500 text-white p-1.5 rounded-full border-2 border-emerald-950 shadow-lg" title="Official Verified Community">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Community Title -->
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+                    MUSLIM <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500">COMMUNITY</span>
+                </h1>
+
+                <!-- Subtitle & Description -->
+                <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto leading-relaxed mb-2 font-medium">
+                    दीनी इल्म, क़ुरआन और सहीह हदीस की रोशनी, रोज़ाना इस्लामिक रिमाइंडर्स और उम्मत की एकता का एक भरोसेमंद प्लेटफ़ॉर्म।
+                </p>
+                <p class="text-xs sm:text-sm text-emerald-200/75 max-w-xl mx-auto mb-7">
+                    Join our official Telegram channel for authentic Islamic reminders, daily Hadith, motivational quotes, and community updates.
+                </p>
+
+                <!-- BOTH TELEGRAM JOIN / SUBSCRIBE BUTTONS TOGETHER AT TOP -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-3">
+                    <!-- Button 1: Join Telegram Channel -->
+                    <button 
+                        type="button"
+                        data-tg-trigger="top-btn-1"
+                        class="tg-join-btn btn-telegram w-full sm:w-auto min-w-[240px] px-6 py-4 rounded-2xl font-bold text-base text-white flex items-center justify-center gap-2.5 cursor-pointer select-none group"
+                    >
+                        <svg class="w-5 h-5 text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span>Join Telegram Channel</span>
+                    </button>
+
+                    <!-- Button 2: Subscribe Free Now -->
+                    <button 
+                        type="button"
+                        data-tg-trigger="top-btn-2"
+                        class="tg-join-btn btn-subscribe-gold w-full sm:w-auto min-w-[240px] px-6 py-4 rounded-2xl font-bold text-base text-emerald-950 flex items-center justify-center gap-2.5 cursor-pointer select-none group"
+                    >
+                        <svg class="w-5 h-5 text-emerald-950 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                        <span>Subscribe Free Now</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-xs text-emerald-300/80 mt-2">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    <span>100% Free & Verified Official Invite Link</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMUNITY FEATURES SECTION -->
+        <section class="py-10 px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 mb-2">कम्युनिटी में आपको क्या मिलेगा?</h2>
+                    <p class="text-sm sm:text-base text-emerald-200/80">What You Will Receive in MUSLIM COMMUNITY</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">क़ुरआन और सहीह हदीस</h3>
+                        <p class="text-sm text-emerald-100/80 leading-relaxed">
+                            रोज़ाना क़ुरआन की आयतों का तर्जुमा और प्रमाणिक (Authentic) हदीसें आसान भाषा में।
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">डेली इस्लामिक रिमाइंडर्स</h3>
+                        <p class="text-sm text-emerald-100/80 leading-relaxed">
+                            नमाज़, दुआएं, सुन्नतें और ईमान को ताज़ा करने वाले ख़ास पैग़ाम हर दिन।
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">स्पैम-फ्री सुरक्षित कम्युनिटी</h3>
+                        <p class="text-sm text-emerald-100/80 leading-relaxed">
+                            फेक बॉट्स और स्पैम से पूरी तरह सुरक्षित, केवल असली भाइयों और बहनों के लिए।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-amber-400/15 bg-emerald-950/90 py-6 px-4 text-center text-xs sm:text-sm text-emerald-300/70">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>&copy; <span id="current-year"></span> <strong class="text-amber-300">MUSLIM COMMUNITY</strong>. All Rights Reserved.</p>
+            <p class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <span>Anti-Bot & Fake-Click Shield Active</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ANTI-BOT VERIFICATION & REDIRECT MODAL -->
+    <div id="verification-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-emerald-950 border border-amber-400/40 rounded-3xl max-w-md w-full p-6 sm:p-7 text-center shadow-2xl relative">
+            <button id="close-modal-btn" type="button" class="absolute top-4 right-4 text-emerald-300/70 hover:text-white p-1.5 rounded-lg transition-colors" aria-label="Close">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- State 1: Human Verified -->
+            <div id="modal-state-redirecting" class="hidden py-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-emerald-400 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">Human Verified!</h3>
+                <p class="text-sm text-emerald-200 mb-4">आपको सुरक्षित रूप से Telegram चैनल पर भेजा जा रहा है...</p>
+                <div class="w-full bg-emerald-900 rounded-full h-1.5 overflow-hidden">
+                    <div id="redirect-progress" class="bg-amber-400 h-full w-0 transition-all duration-700 ease-out"></div>
+                </div>
+            </div>
+
+            <!-- State 2: Quick Interactive Challenge -->
+            <div id="modal-state-challenge" class="hidden py-2">
+                <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 mx-auto mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">Security Verification</h3>
+                <p class="text-sm text-emerald-200/85 mb-5">
+                    फेक क्लिक रोकने के लिए कृपया नीचे दिए गए <strong>चाँद (Crescent Moon)</strong> आइकन पर टैप करें:
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 mb-4">
+                    <button type="button" data-challenge="star" class="challenge-opt p-4 rounded-2xl bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-600/40 flex flex-col items-center gap-1.5 transition-all cursor-pointer">
+                        <span class="text-2xl">⭐</span>
+                        <span class="text-xs text-emerald-200">Star</span>
+                    </button>
+                    <button type="button" data-challenge="moon" class="challenge-opt p-4 rounded-2xl bg-emerald-900/70 hover:bg-emerald-800 border border-amber-400/40 flex flex-col items-center gap-1.5 transition-all cursor-pointer">
+                        <span class="text-2xl">🌙</span>
+                        <span class="text-xs text-amber-300 font-semibold">Moon</span>
+                    </button>
+                    <button type="button" data-challenge="sun" class="challenge-opt p-4 rounded-2xl bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-600/40 flex flex-col items-center gap-1.5 transition-all cursor-pointer">
+                        <span class="text-2xl">☀️</span>
+                        <span class="text-xs text-emerald-200">Sun</span>
+                    </button>
+                </div>
+
+                <p id="challenge-error" class="text-xs text-rose-400 hidden mt-2">
+                    गलत विकल्प! कृपया चाँद (🌙) पर टैप करें।
+                </p>
+            </div>
+
+            <!-- State 3: Blocked Bot Notice -->
+            <div id="modal-state-blocked" class="hidden py-4">
+                <div class="w-14 h-14 rounded-full bg-rose-500/20 border border-rose-500 flex items-center justify-center text-rose-400 mx-auto mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-rose-300 mb-1">Automated Bot Detected</h3>
+                <p class="text-xs text-emerald-200/80">
+                    असामान्य गतिविधि के कारण यह क्लिक ब्लॉक कर दिया गया है।
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MULTI-LAYER ANTI-BOT & FAKE-CLICK PROTECTION ENGINE -->
+    <script>
+        (function () {
+            "use strict";
+
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            const _p1 = "aHR0cHM6Ly90Lm1lLw==";
+            const _p2 = [43, 86, 71, 81, 52, 52, 55, 65, 84, 45, 107, 52, 120, 89, 50, 81, 49];
+
+            function getDecryptedTelegramUrl() {
+                try {
+                    const base = atob(_p1);
+                    const code = String.fromCharCode.apply(null, _p2);
+                    return base + code;
+                } catch (e) {
+                    return "";
+                }
+            }
+
+            const telemetry = {
+                pageLoadTime: Date.now(),
+                mouseMoves: 0,
+                touchEvents: 0,
+                scrollEvents: 0,
+                keyPresses: 0,
+                isHumanVerified: false,
+                lastClickTimestamp: 0
+            };
+
+            window.addEventListener('mousemove', function () { telemetry.mouseMoves++; }, { passive: true });
+            window.addEventListener('touchstart', function () { telemetry.touchEvents++; }, { passive: true });
+            window.addEventListener('scroll', function () { telemetry.scrollEvents++; }, { passive: true });
+            window.addEventListener('keydown', function () { telemetry.keyPresses++; }, { passive: true });
+
+            function detectAutomatedEnvironment() {
+                if (navigator.webdriver === true) return true;
+                if (window._phantom || window.__nightmare || window.callPhantom) return true;
+                const honeypot = document.getElementById('bot_trap_website');
+                if (honeypot && honeypot.value.trim().length > 0) return true;
+                if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+                return false;
+            }
+
+            function evaluateHumanTrust(clickEvent) {
+                if (detectAutomatedEnvironment()) return 'BLOCKED';
+                if (clickEvent && clickEvent.isTrusted === false) return 'BLOCKED';
+
+                const now = Date.now();
+                if (now - telemetry.lastClickTimestamp < 1500) return 'RATE_LIMITED';
+                telemetry.lastClickTimestamp = now;
+
+                const timeOnPageMs = now - telemetry.pageLoadTime;
+                const hasInteractionSignals = (
+                    telemetry.mouseMoves >= 2 ||
+                    telemetry.touchEvents >= 1 ||
+                    telemetry.scrollEvents >= 1 ||
+                    telemetry.keyPresses >= 1
+                );
+
+                if (telemetry.isHumanVerified || (timeOnPageMs >= 1500 && hasInteractionSignals)) {
+                    return 'VERIFIED';
+                }
+
+                return 'CHALLENGE';
+            }
+
+            const modal = document.getElementById('verification-modal');
+            const stateRedirecting = document.getElementById('modal-state-redirecting');
+            const stateChallenge = document.getElementById('modal-state-challenge');
+            const stateBlocked = document.getElementById('modal-state-blocked');
+            const progressBar = document.getElementById('redirect-progress');
+            const challengeError = document.getElementById('challenge-error');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            function showModalState(state) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                stateRedirecting.classList.add('hidden');
+                stateChallenge.classList.add('hidden');
+                stateBlocked.classList.add('hidden');
+
+                if (state === 'VERIFIED') {
+                    stateRedirecting.classList.remove('hidden');
+                } else if (state === 'CHALLENGE') {
+                    challengeError.classList.add('hidden');
+                    stateChallenge.classList.remove('hidden');
+                } else if (state === 'BLOCKED') {
+                    stateBlocked.classList.remove('hidden');
+                }
+            }
+
+            function hideModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                progressBar.style.width = '0%';
+            }
+
+            closeModalBtn.addEventListener('click', hideModal);
+
+            function executeSafeTelegramRedirect() {
+                telemetry.isHumanVerified = true;
+                showModalState('VERIFIED');
+
+                setTimeout(() => {
+                    progressBar.style.width = '100%';
+                }, 50);
+
+                setTimeout(() => {
+                    const targetUrl = getDecryptedTelegramUrl();
+                    if (targetUrl) {
+                        window.location.href = targetUrl;
+                    }
+                    setTimeout(hideModal, 1500);
+                }, 850);
+            }
+
+            const joinButtons = document.querySelectorAll('.tg-join-btn');
+            joinButtons.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const status = evaluateHumanTrust(e);
+
+                    if (status === 'RATE_LIMITED') return;
+                    if (status === 'BLOCKED') {
+                        showModalState('BLOCKED');
+                    } else if (status === 'VERIFIED') {
+                        executeSafeTelegramRedirect();
+                    } else {
+                        showModalState('CHALLENGE');
+                    }
+                });
+            });
+
+            const challengeOptions = document.querySelectorAll('.challenge-opt');
+            challengeOptions.forEach(function (optBtn) {
+                optBtn.addEventListener('click', function (e) {
+                    if (e.isTrusted === false) {
+                        showModalState('BLOCKED');
+                        return;
+                    }
+                    const choice = optBtn.getAttribute('data-challenge');
+                    if (choice === 'moon') {
+                        executeSafeTelegramRedirect();
+                    } else {
+                        challengeError.classList.remove('hidden');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
