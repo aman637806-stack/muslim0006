@@ -4,6 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MUSLIM COMMUNITY | Official Telegram Channel</title>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1696781535167527');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1696781535167527&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
     
     <!-- Google Fonts: Inter & Amiri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,6 +207,7 @@
                     <button 
                         type="button"
                         data-tg-trigger="top-btn-1"
+                        data-pixel-event="Lead"
                         class="tg-join-btn btn-telegram w-full sm:w-auto min-w-[240px] px-6 py-4 rounded-2xl font-bold text-base text-white flex items-center justify-center gap-2.5 cursor-pointer select-none group"
                     >
                         <svg class="w-5 h-5 text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" fill="currentColor" viewBox="0 0 24 24">
@@ -201,6 +220,7 @@
                     <button 
                         type="button"
                         data-tg-trigger="top-btn-2"
+                        data-pixel-event="Subscribe"
                         class="tg-join-btn btn-subscribe-gold w-full sm:w-auto min-w-[240px] px-6 py-4 rounded-2xl font-bold text-base text-emerald-950 flex items-center justify-center gap-2.5 cursor-pointer select-none group"
                     >
                         <svg class="w-5 h-5 text-emerald-950 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -372,6 +392,27 @@
                 }
             }
 
+            let pendingPixelEvent = "Lead";
+            let pendingTriggerSource = "top-btn-1";
+            let conversionFired = false;
+
+            function trackVerifiedConversion(eventName, triggerSource) {
+                if (conversionFired) return;
+                conversionFired = true;
+
+                try {
+                    if (typeof window.fbq === "function") {
+                        const safeEvent = (eventName === "Subscribe" || eventName === "Lead") ? eventName : "Lead";
+                        window.fbq("track", safeEvent, {
+                            content_name: "MUSLIM COMMUNITY Telegram",
+                            trigger_source: triggerSource || "unknown"
+                        });
+                    }
+                } catch (err) {
+                    // Fail silently if pixel is blocked by adblocker
+                }
+            }
+
             const telemetry = {
                 pageLoadTime: Date.now(),
                 mouseMoves: 0,
@@ -455,6 +496,7 @@
 
             function executeSafeTelegramRedirect() {
                 telemetry.isHumanVerified = true;
+                trackVerifiedConversion(pendingPixelEvent, pendingTriggerSource);
                 showModalState('VERIFIED');
 
                 setTimeout(() => {
@@ -474,6 +516,9 @@
             joinButtons.forEach(function (btn) {
                 btn.addEventListener('click', function (e) {
                     e.preventDefault();
+                    pendingPixelEvent = btn.getAttribute('data-pixel-event') || 'Lead';
+                    pendingTriggerSource = btn.getAttribute('data-tg-trigger') || 'join-btn';
+
                     const status = evaluateHumanTrust(e);
 
                     if (status === 'RATE_LIMITED') return;
