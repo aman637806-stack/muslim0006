@@ -110,6 +110,26 @@
         .btn-subscribe-gold:active {
             transform: translateY(0);
         }
+
+        /* तगड़ा वाइब्रेशन / शेक एनीमेशन */
+        @keyframes intense-vibrate {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            10% { transform: translate(-8px, -4px) rotate(-3deg) scale(1.04); }
+            20% { transform: translate(8px, 3px) rotate(3deg) scale(1.05); }
+            30% { transform: translate(-9px, 4px) rotate(-3.5deg) scale(1.04); }
+            40% { transform: translate(9px, -3px) rotate(3.5deg) scale(1.06); }
+            50% { transform: translate(-8px, -2px) rotate(-3deg) scale(1.05); }
+            60% { transform: translate(8px, 4px) rotate(3deg) scale(1.04); }
+            70% { transform: translate(-6px, 2px) rotate(-2deg) scale(1.03); }
+            80% { transform: translate(6px, -2px) rotate(2deg) scale(1.02); }
+            90% { transform: translate(-3px, 1px) rotate(-1deg) scale(1.01); }
+            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        }
+
+        .vibrate-intense {
+            animation: intense-vibrate 0.28s linear infinite;
+            box-shadow: 0 0 28px rgba(250, 204, 21, 0.9), 0 0 12px rgba(255, 255, 255, 0.6) !important;
+        }
     </style>
 </head>
 <body class="islamic-pattern text-white antialiased min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-emerald-950 overflow-x-hidden">
@@ -191,10 +211,11 @@
                     </a>
 
                     <a
+                        id="subscribe-btn"
                         href="https://t.me/+VGQ447AT-k4xY2Q1"
                         data-tg-trigger="top-btn-2"
                         data-pixel-event="Subscribe"
-                        class="tg-join-btn btn-subscribe-gold w-full sm:w-auto min-w-[240px] px-6 py-4 rounded-2xl font-bold text-base text-emerald-950 flex items-center justify-center gap-2.5 cursor-pointer select-none group"
+                        class="tg-join-btn subscribe-action-btn btn-subscribe-gold w-full sm:w-auto min-w-[240px] px-6 py-4 rounded-2xl font-bold text-base text-emerald-950 flex items-center justify-center gap-2.5 cursor-pointer select-none group"
                     >
                         <svg class="w-5 h-5 text-emerald-950 transition-transform duration-200 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
@@ -269,37 +290,80 @@
         </div>
     </footer>
 
-    <!-- FAST DIRECT PIXEL TRACKING & REDIRECT -->
+    <!-- FAST DIRECT PIXEL TRACKING, SUBSCRIBE VIBRATION & REDIRECT (250ms FALLBACK TIMER) -->
     <script>
         (function () {
             "use strict";
 
-            document.getElementById('current-year').textContent = new Date().getFullYear();
+            var yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
 
-            const TELEGRAM_URL = "https://t.me/+VGQ447AT-k4xY2Q1";
+            var TELEGRAM_URL = "https://t.me/+VGQ447AT-k4xY2Q1";
+            var FALLBACK_DELAY_MS = 250;
 
-            function trackConversion(eventName, triggerSource) {
-                try {
-                    if (typeof window.fbq === "function") {
-                        const safeEvent = (eventName === "Subscribe" || eventName === "Lead") ? eventName : "Lead";
-                        window.fbq("track", safeEvent, {
-                            content_name: "MUSLIM COMMUNITY Telegram",
-                            trigger_source: triggerSource || "join-btn"
-                        });
-                    }
-                } catch (err) {
-                    // Fail silently
+            function redirectToTelegram(url) {
+                window.location.assign(url);
+            }
+
+            function triggerSubscribeVibration(btn) {
+                if (!btn) return;
+                btn.classList.remove('vibrate-intense');
+                void btn.offsetWidth; // Reflow ताकि क्लिक पर एनीमेशन तुरंत शुरू हो
+                btn.classList.add('vibrate-intense');
+
+                // सपोर्टेड मोबाइल डिवाइस पर हल्का हैप्टिक वाइब्रेशन
+                if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+                    try {
+                        navigator.vibrate([70, 40, 90, 40, 110]);
+                    } catch (e) {}
                 }
             }
 
             document.querySelectorAll('.tg-join-btn').forEach(function (btn) {
                 btn.addEventListener('click', function (e) {
                     e.preventDefault();
-                    const eventName = btn.getAttribute('data-pixel-event') || 'Lead';
-                    const triggerSource = btn.getAttribute('data-tg-trigger') || 'join-btn';
 
-                    trackConversion(eventName, triggerSource);
-                    window.location.href = TELEGRAM_URL;
+                    var isSubscribeBtn = btn.classList.contains('subscribe-action-btn') ||
+                                         btn.getAttribute('data-pixel-event') === 'Subscribe';
+
+                    if (isSubscribeBtn) {
+                        triggerSubscribeVibration(btn);
+                    }
+
+                    var href = btn.getAttribute('href') || TELEGRAM_URL;
+                    var eventName = btn.getAttribute('data-pixel-event') || 'Lead';
+                    var triggerSource = btn.getAttribute('data-tg-trigger') || 'join-btn';
+                    var redirected = false;
+
+                    function goOnce() {
+                        if (!redirected) {
+                            redirected = true;
+                            clearTimeout(fallbackTimer);
+                            redirectToTelegram(href);
+                        }
+                    }
+
+                    // 250ms फेलबैक टाइमर ताकि किसी भी स्थिति में रीडायरेक्ट न रुके
+                    var fallbackTimer = setTimeout(goOnce, FALLBACK_DELAY_MS);
+
+                    try {
+                        if (typeof window.fbq === "function") {
+                            var safeEvent = (eventName === "Subscribe" || eventName === "Lead") ? eventName : "Lead";
+                            window.fbq("track", safeEvent, {
+                                content_name: "MUSLIM COMMUNITY Telegram",
+                                trigger_source: triggerSource
+                            });
+                        }
+                    } catch (err) {
+                        goOnce();
+                        return;
+                    }
+
+                    // सब्सक्राइबर बटन पर तगड़ा वाइब्रेशन दिखने के लिए थोड़ा समय, वरना 150ms
+                    var delayBeforeGo = isSubscribeBtn ? 220 : 150;
+                    setTimeout(goOnce, delayBeforeGo);
                 });
             });
         })();
